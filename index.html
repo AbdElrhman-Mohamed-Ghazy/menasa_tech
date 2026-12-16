@@ -1,0 +1,1570 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Menasa Tech — منصات تعليمية خاصة للمدرسين والأكاديميات بهويتك إنت: باكيدجات ودروس فيديو واختبارات ومتابعة تقدم الطلاب. بيع نهائي أو باشتراك."
+    />
+    <meta name="theme-color" content="#0E2233" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Menasa Tech — منصتك التعليمية بهويتك" />
+    <meta
+      property="og:description"
+      content="منصة خاصة باسمك وشعارك وألوانك: باكيدجات، دروس معاينة، اختبارات، محفظة شحن ومتابعة كل طالب — من لوحة تحكم واحدة."
+    />
+    <meta property="og:image" content="Menasa_Tech.jpg" />
+    <!-- TODO: استبدل menasa-tech.vercel.app بالدومين الحقيقي في كل الصفحة وملفي robots.txt وsitemap.xml -->
+    <link rel="canonical" href="https://menasa-tech.vercel.app/" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:url" content="https://menasa-tech.vercel.app/" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Menasa Tech — منصتك التعليمية بهويتك" />
+    <meta
+      name="twitter:description"
+      content="منصات تعليمية خاصة للمدرسين والأكاديميات بهويتك إنت: باكيدجات وفيديو واختبارات ومتابعة طلاب. بيع نهائي أو باشتراك."
+    />
+    <meta
+      name="twitter:image"
+      content="https://menasa-tech.vercel.app/Menasa_Tech.jpg"
+    />
+    <!-- Google Search Console: الصق كود التحقق اللي هيديهولك جوجل هنا مكان PLACEHOLDER -->
+    <meta name="google-site-verification" content="PLACEHOLDER" />
+    <title>Menasa Tech — منصتك التعليمية بهويتك</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <script>
+      let s;
+      try {
+        s = localStorage.getItem("theme");
+      } catch (e) {}
+      document.documentElement.dataset.theme =
+        s ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --ink: #0e2233;
+        --muted: #52697f;
+        --acc: #b98200;
+        --acc2: #f0c24b;
+        --line: #dfe8f1;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+      body {
+        font-family: "Cairo", Tahoma, sans-serif;
+        line-height: 1.8;
+        color: var(--ink);
+        background: var(--bg);
+        overflow-x: hidden;
+      }
+      /* ورقة كراسة مربعات مع إضاءة ناعمة */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(
+            48% 42% at 92% 8%,
+            color-mix(in srgb, var(--acc2) 38%, transparent),
+            transparent
+          ),
+          radial-gradient(42% 45% at 4% 42%, var(--g1), transparent),
+          radial-gradient(45% 40% at 75% 100%, var(--g2), transparent),
+          linear-gradient(var(--grid) 1px, transparent 1px) 0 0/34px 34px,
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/34px 34px,
+          var(--bg);
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.35;
+        font-weight: 900;
+      }
+      :focus-visible {
+        outline: 3px solid var(--acc);
+        outline-offset: 3px;
+      }
+      .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        padding: 11px 22px;
+        border-radius: 999px;
+        border: 2px solid var(--edge);
+        transition: 0.18s;
+      }
+      .btn:hover {
+        transform: translate(2px, -3px);
+        box-shadow: -4px 6px 0 var(--ink);
+      }
+      .btn-gold {
+        color: #0e2233 !important;
+        background: linear-gradient(135deg, var(--acc2), var(--acc));
+      }
+      .btn-ghost {
+        background: var(--card);
+      }
+      .btn-lg {
+        padding: 14px 30px;
+        font-size: 18px;
+      }
+      .btn-block {
+        width: 100%;
+        margin-top: auto;
+      }
+      .nav {
+        position: sticky;
+        top: 12px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        max-width: 1180px;
+        width: 94%;
+        margin: 12px auto 0;
+        padding: 8px 10px 8px 14px;
+        background: var(--nav);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        box-shadow: 0 10px 30px #0e223314;
+      }
+      .brand,
+      .foot-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+        font-size: 21px;
+      }
+      .brand img,
+      .foot-brand img {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .brand b {
+        color: var(--acc);
+      }
+      .links {
+        display: flex;
+        gap: 22px;
+        margin-inline: auto;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .links a:hover {
+        color: var(--ink);
+      }
+      .nav-cta {
+        margin: 0;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: center;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 72px 4% 90px;
+        position: relative;
+      }
+      .badge {
+        display: inline-block;
+        padding: 6px 16px;
+        background: var(--card);
+        border: 1.5px dashed var(--acc);
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 4.3vw, 58px);
+        margin: 20px 0;
+      }
+      .gold {
+        color: var(--acc);
+        position: relative;
+        display: inline-block;
+      }
+      .gold::after {
+        content: "";
+        position: absolute;
+        inset: auto -10px -2px;
+        height: 14px;
+        background: var(--acc2);
+        opacity: 0.45;
+        border-radius: 60% 40% 70% 30%;
+        transform: rotate(-3deg);
+        z-index: -1;
+        animation: draw 1s 0.5s both;
+        transform-origin: right;
+      }
+      @keyframes draw {
+        from {
+          clip-path: inset(0 0 0 100%);
+        }
+        to {
+          clip-path: inset(0);
+        }
+      }
+      .lead {
+        font-size: 18px;
+        color: var(--muted);
+        margin-bottom: 26px;
+      }
+      .hero-actions,
+      .hero-points {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .hero-points {
+        margin-top: 22px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .try {
+        margin-top: 28px;
+        background: var(--card);
+        border: 2px solid var(--edge);
+        border-radius: 22px;
+        padding: 16px;
+        box-shadow: -7px 7px 0 var(--acc2);
+      }
+      .try label {
+        font-weight: 900;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .try div {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .try input {
+        flex: 1;
+        min-width: 180px;
+        font: inherit;
+        padding: 8px 14px;
+        border-radius: 12px;
+        border: 1.5px solid var(--line);
+      }
+      .sw {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        box-shadow: 0 0 0 1.5px var(--line);
+        cursor: pointer;
+      }
+      .sw[aria-pressed="true"] {
+        box-shadow: 0 0 0 3px var(--edge);
+      }
+      .hero-visual {
+        position: relative;
+        animation: in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateY(40px) rotate(4deg);
+        }
+      }
+      .dash {
+        background: var(--card);
+        border: 2px solid var(--edge);
+        border-radius: 28px;
+        padding: 22px;
+        box-shadow:
+          -14px 16px 0 color-mix(in srgb, var(--acc2) 55%, var(--card)),
+          0 40px 70px #0e223324;
+        transform: rotate(-1.5deg);
+      }
+      .dash-head,
+      .dash-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .dash-head img {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        object-fit: cover;
+      }
+      small {
+        display: block;
+        color: var(--muted);
+      }
+      .live {
+        margin-inline-start: auto;
+        color: #15803d;
+        font-weight: 800;
+        font-size: 13px;
+      }
+      .dash-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .dash-stats div {
+        background: var(--soft);
+        border-radius: 16px;
+        padding: 10px;
+        text-align: center;
+      }
+      .dash-stats b {
+        font-size: 26px;
+        display: block;
+        color: var(--acc);
+      }
+      .dash-row {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+      .thumb {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--deep);
+        color: var(--acc2);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .pill {
+        margin-inline-start: auto;
+        background: #dcfce7;
+        color: #166534;
+        border-radius: 999px;
+        padding: 2px 12px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .goldpill {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .progress {
+        height: 10px;
+        background: var(--line);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .bar {
+        height: 100%;
+        background: linear-gradient(90deg, var(--acc2), var(--acc));
+      }
+      .float-card {
+        position: absolute;
+        background: var(--deep);
+        color: #fff;
+        padding: 9px 16px;
+        border-radius: 14px;
+        font-size: 13px;
+        font-weight: 800;
+        box-shadow: 0 14px 30px #0e223340;
+        animation: bob 5s ease-in-out infinite;
+      }
+      .fc1 {
+        bottom: -30px;
+        inset-inline-start: -6px;
+      }
+      .fc2 {
+        top: -28px;
+        inset-inline-end: -6px;
+        animation-delay: -2.5s;
+      }
+      @keyframes bob {
+        50% {
+          translate: 0 -9px;
+        }
+      }
+      .strip {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px 44px;
+        background: var(--deep);
+        color: #fff;
+        padding: 18px 5%;
+        font-weight: 800;
+        transform: rotate(-1.2deg) scale(1.02);
+      }
+      .strip span::before {
+        content: "✦ ";
+        color: var(--acc2);
+      }
+      .section {
+        padding: 88px 5%;
+      }
+      .section h2 {
+        font-size: clamp(27px, 3.4vw, 40px);
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto 12px;
+      }
+      .sub {
+        text-align: center;
+        color: var(--muted);
+        margin-bottom: 40px;
+      }
+      h2 + .grid,
+      h2 + .faq-list {
+        margin-top: 44px;
+      }
+      .alt {
+        background: var(--alt);
+      }
+      .grid {
+        display: grid;
+        gap: 22px;
+        max-width: 1180px;
+        margin-inline: auto;
+      }
+      .features-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .steps-grid,
+      .work-grid,
+      .testi-grid,
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .card,
+      .work-card,
+      .price-card,
+      details {
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 24px;
+        box-shadow: 0 10px 30px #0e22330d;
+      }
+      .card {
+        padding: 26px;
+      }
+      .card p,
+      .work-card p,
+      details p {
+        color: var(--muted);
+      }
+      .card h3 {
+        font-size: 19px;
+        margin: 12px 0 6px;
+      }
+      .features-grid .card {
+        transition: 0.2s;
+      }
+      .features-grid .card:hover {
+        border-color: var(--edge);
+        box-shadow: -6px 7px 0 var(--acc2);
+      }
+      .features-grid .card:first-child {
+        grid-column: span 2;
+        background: var(--deep);
+        color: #fff;
+      }
+      .features-grid .card:first-child p {
+        color: #c8d6e3;
+      }
+      .features-grid .card:last-child {
+        grid-column: 1/-1;
+        text-align: center;
+        background: linear-gradient(
+          120deg,
+          color-mix(in srgb, var(--acc2) 40%, var(--card)),
+          var(--card)
+        );
+      }
+      .features-grid .card:last-child .icon {
+        margin: auto;
+      }
+      .icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        background: color-mix(in srgb, var(--acc2) 30%, var(--card));
+        color: var(--ink);
+      }
+      .step {
+        position: relative;
+        text-align: center;
+      }
+      .step .num {
+        display: grid;
+        place-items: center;
+        margin: -52px auto 8px;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: var(--acc2);
+        border: 2px solid var(--edge);
+        font-weight: 900;
+        font-size: 22px;
+      }
+      .step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        inset-inline-end: -24px;
+        width: 26px;
+        border-top: 3px dashed var(--edge);
+      }
+      .price-card {
+        padding: 32px 24px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .price-card h3 {
+        font-size: 27px;
+      }
+      .price-sub {
+        color: var(--muted);
+      }
+      .featured {
+        border: 2px solid var(--edge);
+        box-shadow: -12px 12px 0 var(--acc2);
+        transform: translateY(-14px);
+      }
+      .ribbon {
+        position: absolute;
+        top: -16px;
+        inset-inline-start: 24px;
+        background: var(--deep);
+        color: #fff;
+        border-radius: 99px;
+        padding: 3px 16px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .capacity {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 18px 0;
+      }
+      .capacity div {
+        background: var(--soft);
+        border-radius: 16px;
+        text-align: center;
+        padding: 12px;
+      }
+      .capacity b {
+        font-size: 23px;
+        display: block;
+      }
+      ul {
+        list-style: none;
+        margin-bottom: 22px;
+      }
+      li {
+        padding: 7px 0;
+        border-bottom: 1px dashed var(--line);
+        font-size: 15px;
+      }
+      li::before {
+        content: "✓ ";
+        color: var(--acc);
+        font-weight: 900;
+      }
+      .note {
+        text-align: center;
+        max-width: 800px;
+        margin: 32px auto 0;
+        font-weight: 700;
+      }
+      .work-card {
+        overflow: hidden;
+        transition: 0.25s;
+      }
+      .work-card:hover {
+        transform: translateY(-8px) rotate(-1deg);
+      }
+      .work-card h3,
+      .work-card p {
+        padding: 0 20px;
+      }
+      .work-card p {
+        padding-bottom: 22px;
+      }
+      .work-thumb {
+        height: 170px;
+        margin: 10px 10px 16px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 900;
+        font-size: 20px;
+        text-align: center;
+        padding: 16px;
+      }
+      .t1 {
+        background: radial-gradient(circle at 20% 20%, #c9a227, #0a2a5e 65%);
+      }
+      .t2 {
+        background: radial-gradient(circle at 80% 20%, #5fb7d4, #123c7a 70%);
+      }
+      .t3 {
+        background: radial-gradient(circle at 30% 80%, #e9b949, #6b4e00 70%);
+      }
+      .stars {
+        color: #d9a62e;
+        letter-spacing: 3px;
+      }
+      .testi {
+        border-radius: 24px 24px 6px 24px;
+      }
+      .testi b {
+        display: block;
+        margin-top: 12px;
+      }
+      .faq-list {
+        max-width: 820px;
+        margin-inline: auto;
+        display: grid;
+        gap: 12px;
+      }
+      details {
+        padding: 16px 22px;
+      }
+      details[open] {
+        border-color: var(--edge);
+        box-shadow: -5px 5px 0 var(--acc2);
+      }
+      summary {
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .final-cta {
+        width: 92%;
+        max-width: 1100px;
+        margin: 60px auto;
+        text-align: center;
+        background: var(--deep);
+        color: #fff;
+        border-radius: 36px;
+        box-shadow: -14px 14px 0 var(--acc2);
+      }
+      .final-cta p {
+        max-width: 640px;
+        margin: 10px auto 26px;
+        color: #c8d6e3;
+      }
+      .final-cta .btn-ghost {
+        color: var(--ink);
+      }
+      .cta-logo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+        padding: 36px 5%;
+        color: var(--muted);
+      }
+      .copyright {
+        font-size: 13px;
+      }
+      .socials {
+        display: flex;
+        gap: 12px;
+        margin-top: 4px;
+      }
+      .soc-btn {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 21px;
+        color: #fff;
+        border: 1.5px solid var(--edge);
+        background: var(--card);
+        color: var(--ink);
+        transition: 0.2s;
+      }
+      .soc-btn:hover {
+        transform: translateY(-4px) rotate(-6deg);
+        box-shadow: -4px 5px 0 var(--acc2);
+      }
+      .soc-btn.fb:hover {
+        background: #1877f2;
+        color: #fff;
+      }
+      .soc-btn.wa:hover {
+        background: #25d366;
+        color: #fff;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      .wa-float {
+        position: fixed;
+        bottom: 20px;
+        inset-inline-start: 20px;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #25d366;
+        display: grid;
+        place-items: center;
+        font-size: 26px;
+        z-index: 99;
+        box-shadow: 0 10px 28px #0004;
+      }
+      @media (max-width: 1000px) {
+        .nav {
+          flex-wrap: wrap;
+          border-radius: 28px;
+          row-gap: 4px;
+        }
+        .links {
+          display: flex;
+          order: 10;
+          flex-basis: 100%;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 10px 22px;
+          margin: 0;
+          padding-top: 10px;
+          border-top: 1.5px dashed var(--line);
+          font-size: 15px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .features-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 680px) {
+        .features-grid,
+        .steps-grid,
+        .work-grid,
+        .testi-grid,
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+        .features-grid .card:first-child {
+          grid-column: auto;
+        }
+        .steps-grid {
+          gap: 48px;
+        }
+        .step::after {
+          display: none;
+        }
+        .featured {
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      :root {
+        --deep: #0e2233;
+        --edge: #0e2233;
+        --card: #fff;
+        --soft: #f3f8fc;
+        --bg: #fbfdff;
+        --nav: #ffffffcc;
+        --alt: #ffffff80;
+        --grid: #0e22330b;
+        --g1: #bfe3ff99;
+        --g2: #d9d2ff80;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --ink: #edf4fb;
+        --muted: #9fb4c8;
+        --line: #233a52;
+        --deep: #163251;
+        --edge: var(--acc2);
+        --card: #0f2033;
+        --soft: #172c44;
+        --bg: #07121f;
+        --nav: #0f2033cc;
+        --alt: #0b192999;
+        --grid: #ffffff0a;
+        --g1: #1d5b8a55;
+        --g2: #4b3b9a55;
+      }
+      [data-theme="dark"] .features-grid .card:first-child {
+        background: var(--deep);
+      }
+      [data-theme="dark"] .icon {
+        color: var(--acc2);
+      }
+      .theme {
+        width: 42px;
+        height: 42px;
+        flex: none;
+        border-radius: 50%;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        color: var(--acc);
+        cursor: pointer;
+        font-size: 17px;
+        transition: 0.3s;
+      }
+      .theme:hover {
+        rotate: 25deg;
+        border-color: var(--acc);
+      }
+      input {
+        background: var(--card);
+        color: var(--ink);
+      }
+      .wa-float {
+        width: auto;
+        height: auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 7px 7px 22px;
+        border-radius: 99px;
+        background: linear-gradient(135deg, #0e2233, #17385a);
+        color: #fff;
+        border: 1.5px solid var(--acc2);
+        box-shadow: 0 14px 36px #0006;
+        transition: 0.25s;
+      }
+      .wa-float:hover {
+        translate: 0 -5px;
+      }
+      .wa-ic {
+        position: relative;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 29px;
+        color: #fff;
+        background: linear-gradient(135deg, #3be57a, #128c4a);
+      }
+      .wa-ic::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid #3be57a;
+        animation: ring 2.2s ease-out infinite;
+      }
+      @keyframes ring {
+        to {
+          transform: scale(1.6);
+          opacity: 0;
+        }
+      }
+      .wa-txt {
+        font-weight: 900;
+        font-size: 15px;
+        line-height: 1.4;
+      }
+      .wa-txt small {
+        color: var(--acc2);
+        font-size: 11px;
+      }
+      @media (max-width: 680px) {
+        .wa-float {
+          padding: 5px;
+        }
+        .wa-txt {
+          display: none;
+        }
+        .nav {
+          gap: 8px;
+          padding: 6px 10px 10px;
+          width: 96%;
+        }
+        .links {
+          gap: 6px 16px;
+          padding-top: 8px;
+          font-size: 14px;
+        }
+        .brand span {
+          white-space: nowrap;
+        }
+        .nav .brand span {
+          font-size: 15px;
+        }
+        .brand img {
+          width: 36px;
+          height: 36px;
+        }
+        .nav-cta {
+          padding: 8px 13px;
+        }
+        .nav-cta-txt {
+          display: none;
+        }
+        .nav-wa-ic {
+          font-size: 19px;
+        }
+        .theme {
+          width: 36px;
+          height: 36px;
+        }
+        .float-card {
+          font-size: 11px;
+          padding: 7px 11px;
+        }
+        .fc1 {
+          bottom: -20px;
+          inset-inline-start: 6px;
+        }
+        .fc2 {
+          top: -20px;
+          inset-inline-end: 6px;
+        }
+        .hero {
+          padding: 44px 4% 72px;
+        }
+        .try input {
+          min-width: 130px;
+        }
+        .dash-stats b {
+          font-size: 20px;
+        }
+      }
+      .theme {
+        flex: none;
+      }
+      .nav-cta {
+        flex: none;
+      }
+      @media (max-width: 1000px) {
+        .brand {
+          margin-inline-end: auto;
+        }
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://menasa-tech.vercel.app/#organization",
+            "name": "Menasa Tech",
+            "slogan": "Your Platform, Your Identity.",
+            "url": "https://menasa-tech.vercel.app/",
+            "logo": "https://menasa-tech.vercel.app/apple-touch-icon.png",
+            "sameAs": [
+              "https://www.facebook.com/people/Menasa-Tech/61596980121852/"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+20 101 966 9374",
+              "contactType": "sales",
+              "areaServed": "EG",
+              "availableLanguage": ["Arabic"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://menasa-tech.vercel.app/#website",
+            "url": "https://menasa-tech.vercel.app/",
+            "name": "Menasa Tech",
+            "inLanguage": "ar",
+            "publisher": {
+              "@id": "https://menasa-tech.vercel.app/#organization"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "المنصة هتبقى باسمي وشعاري؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "أيوه. المنصة بتتجهز باسمك وشعارك وألوانك من أول يوم، وكل صفحة بتعكس هويتك إنت."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "إيه الفرق بين Basic وPro والحل المخصص؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "الفرق الأساسي في سعة الطلاب والفيديوهات: Basic ‏150 طالب و40 جيجا، Pro ‏500 طالب و100 جيجا، والحل المخصص بيتصمم على حسب عدد طلابك وحجم محتواك لو إنت أكاديمية أو سنتر."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "الطلاب هيدفعوا إزاي؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "كل طالب له محفظة بتشحنها له، وبيشترك في الباكيدجات من رصيده — وبتشوف كل معاملة في سجل الطالب. لو محتاج دفع إلكتروني مباشر، كلّمنا وهنشوف الأنسب لك."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "فيديوهاتي محمية؟ ومخزّنة فين؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "فيديوهاتك على استضافة سحابية احترافية، ومفيش لينكات مباشرة ليها. التشغيل للطالب المشترك بس، ورابط التشغيل صالح لساعتين فماينفعش يتنسخ ويتباع برا. الاستثناء: دروس المعاينة اللي بتختارها إنت. وبصراحة: تصوير الشاشة مفيش نظام بيمنعه 100%، لكن التنزيل والمشاركة سهل قفلهم — وده اللي بنعمله."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "أقدر أجرب قبل ما أقرر؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "أيوه — جرّب 14 يوم كاملة: منصتك بهويتك، ارفع دروسك واختباراتك وخلي طلابك يجرّبوا التجربة الكاملة. كلّمنا واتساب وهنفعّلها لك فوراً، ومن غير أي التزام."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "في دعم فني بعد التسليم؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "أيوه، معاك دعم فني لمتابعة المنصة وحل أي مشكلة، وباقة Pro والحلول المخصصة ليهم أولوية في الدعم."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a
+      class="wa-float"
+      href="https://wa.me/201019669374?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A8%D9%8A"
+      target="_blank"
+      aria-label="واتساب"
+      ><span class="wa-ic"><i class="fa-brands fa-whatsapp"></i></span
+      ><span class="wa-txt">كلّمنا دلوقتي<small>على واتساب</small></span></a
+    >
+    <header class="nav">
+      <a class="brand" href="#"
+        ><img src="Menasa_Tech.jpg" alt="Menasa Tech" /><span
+          >Menasa<b>Tech</b></span
+        ></a
+      >
+      <nav class="links">
+        <a href="#features">المميزات</a><a href="#steps">إزاي بنشتغل</a
+        ><a href="#pricing">الباقات</a><a href="#faq">أسئلة شائعة</a>
+      </nav>
+      <button
+        type="button"
+        class="theme"
+        id="th"
+        aria-label="تبديل الوضع الليلي"
+      >
+        ☾
+      </button>
+      <a
+        class="btn btn-gold nav-cta"
+        href="https://wa.me/201019669374?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A8%D9%8A"
+        target="_blank"
+        ><i class="fa-brands fa-whatsapp nav-wa-ic"></i
+        ><span class="nav-cta-txt">كلّمنا واتساب</span></a
+      >
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <div class="badge">
+          منصة خاصة باسمك وشعارك ✦ مش مجرد صفحة على منصة عامة
+        </div>
+        <h1>
+          منصتك التعليمية<br />بهويتك <span class="gold">إنت</span>…<br />من غير
+          زحمة مدرسين تانيين
+        </h1>
+        <p class="lead">
+          بنجهّز لك منصة تعليمية متكاملة باسمك وألوانك: باكيدجات ودروس فيديو،
+          اختبارات، متابعة تقدم كل طالب، ومحفظة شحن — وتديرها كلها من لوحة تحكم
+          واحدة.
+        </p>
+        <div class="hero-actions">
+          <a
+            class="btn btn-gold btn-lg"
+            href="https://wa.me/201019669374?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A8%D9%8A"
+            target="_blank"
+            ><i class="fa-brands fa-whatsapp"></i> احجز ديمو على واتساب</a
+          >
+          <a class="btn btn-ghost btn-lg" href="#pricing">شوف الباقات ↓</a>
+        </div>
+        <div class="hero-points">
+          <span>✓ درس معاينة مجاني لطلابك</span
+          ><span>✓ نشر في أيام مش شهور</span
+          ><span>✓ دعم فني معاك خطوة بخطوة</span>
+        </div>
+        <div class="try">
+          <label for="tn">جرّبها دلوقتي: اكتب اسمك واختار لونك</label>
+          <div>
+            <input id="tn" placeholder="مثلاً: أ. محمد علي" />
+            <button
+              type="button"
+              class="sw"
+              data-a="#B98200"
+              data-b="#F0C24B"
+              style="background: #f0c24b"
+              aria-label="ذهبي"
+              aria-pressed="true"
+            ></button
+            ><button
+              type="button"
+              class="sw"
+              data-a="#0F766E"
+              data-b="#5ED3C4"
+              style="background: #5ed3c4"
+              aria-label="تركواز"
+              aria-pressed="false"
+            ></button
+            ><button
+              type="button"
+              class="sw"
+              data-a="#2563EB"
+              data-b="#8DB8FF"
+              style="background: #8db8ff"
+              aria-label="أزرق"
+              aria-pressed="false"
+            ></button
+            ><button
+              type="button"
+              class="sw"
+              data-a="#C2386B"
+              data-b="#FF9DBD"
+              style="background: #ff9dbd"
+              aria-label="وردي"
+              aria-pressed="false"
+            ></button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dash">
+          <div class="dash-head">
+            <img src="Menasa_Tech.jpg" alt="" />
+            <div>
+              <b id="dn">لوحة تحكم المدرس</b
+              ><small>منصتك الخاصة • مادة الرياضيات</small>
+            </div>
+            <span class="live">● مباشر</span>
+          </div>
+          <div class="dash-stats">
+            <div><b>500</b><small>طالب</small></div>
+            <div><b>24</b><small>باكيدج منشور</small></div>
+            <div><b>92%</b><small>متوسط إنجاز الطلاب</small></div>
+          </div>
+          <div class="dash-row">
+            <span class="thumb">▶</span>
+            <div>
+              <b>باكيدج: الجبر والهندسة — ثانوي عام</b
+              ><small>12 درس • اختبار شامل • درس معاينة</small>
+            </div>
+            <span class="pill">منشور</span>
+          </div>
+          <div class="dash-row">
+            <span class="thumb">✎</span>
+            <div>
+              <b>اختبار الفصل الأول</b
+              ><small>30 سؤال • تصحيح تلقائي • ترتيب الطلاب</small>
+            </div>
+            <span class="pill goldpill">جديد</span>
+          </div>
+          <div class="progress"><div class="bar" style="width: 78%"></div></div>
+          <small class="prog-label">تقدم الطلاب في الباكيدجات 78%</small>
+        </div>
+        <div class="float-card fc1">● طالب شحن محفظته واشترك في باكيدج</div>
+        <div class="float-card fc2">★ أوائل الطلاب في آخر اختبار</div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <span>للمدرسين الأفراد</span><span>للسناتر</span><span>للأكاديميات</span
+      ><span>لكل المراحل: ابتدائي • إعدادي • ثانوي</span>
+    </section>
+
+    <section id="features" class="section">
+      <h2>كل اللي تحتاجه عشان تبيع وتتابع طلابك من مكان واحد</h2>
+      <p class="sub">مميزات موجودة فعلياً في المنصة — مش وعود على الورق.</p>
+      <div class="grid features-grid">
+        <article class="card">
+          <div class="icon"><i class="fa-solid fa-box-open"></i></div>
+          <h3>باكيدجات منظمة</h3>
+          <p>
+            اعمل باكيدج بالعنوان والصف والسعر وصورة الغلاف، وانشره أو سيبه مسودة
+            لحد ما يجهز. الطالب يفلتر حسب الصف.
+          </p>
+        </article>
+        <article class="card">
+          <div class="icon"><i class="fa-solid fa-circle-play"></i></div>
+          <h3>دروس بمعاينة مجانية</h3>
+          <p>
+            علّم أي درس «معاينة» فيشاهده الطالب كامل مجاناً قبل الاشتراك — أقوى
+            طريقة تقنعه بمستواك.
+          </p>
+        </article>
+        <article class="card">
+          <div class="icon"><i class="fa-solid fa-clipboard-question"></i></div>
+          <h3>اختبارات وترتيب طلاب</h3>
+          <p>
+            أنشئ اختبارات بأسئلة ودرجات وتوقيت، وتصحيح ونتائج ولوحة أوائل — من
+            غير ما تصحح بإيدك.
+          </p>
+        </article>
+        <article class="card">
+          <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>تتبع مستوى الطالب</h3>
+          <p>
+            شوف نسبة إنجاز كل طالب في كل باكيدج، وشاهد سجل معاملاته ومشترياته من
+            ملف الطالب.
+          </p>
+        </article>
+        <article class="card">
+          <div class="icon"><i class="fa-solid fa-user-shield"></i></div>
+          <h3>حساب خاص لولي الأمر</h3>
+          <p>
+            ولي الأمر يدخل بحسابه المستقل ويتابع بنفسه تقدم ابنه في الباكيدجات
+            ونتائج اختباراته.
+          </p>
+        </article>
+        <article class="card">
+          <div class="icon"><i class="fa-solid fa-video"></i></div>
+          <h3>محتوى متنوع في كل درس</h3>
+          <p>
+            فيديو يُرفع ويُعالج تلقائياً، + ملف PDF وشرح مكتوب ورابط خارجي — كل
+            اللي الطالب يحتاجه في مكان واحد.
+          </p>
+        </article>
+        <article class="card">
+          <div class="icon"><i class="fa-solid fa-wallet"></i></div>
+          <h3>محفظة وشحن للطلاب</h3>
+          <p>
+            اشحن محفظة أي طالب بضغطة واحدة، والطالب يشترك من رصيده وتظهر له كل
+            التفاصيل قبل تأكيد الشراء.
+          </p>
+        </article>
+        <article class="card">
+          <div class="icon"><i class="fa-solid fa-palette"></i></div>
+          <h3>بهويتك إنت</h3>
+          <p>
+            اسمك وشعارك وألوانك على كل صفحة — منصتك مش قالب عام بيتشارك مع مئات
+            المدرسين.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="steps" class="section alt">
+      <h2>نشتغل إزاي؟ تلات خطوات وتبدأ تبيع</h2>
+      <div class="grid steps-grid">
+        <article class="card step">
+          <span class="num">1</span>
+          <h3>كلّمنا واتساب</h3>
+          <p>احكيلنا عن مادتك وعدد طلابك واللي محتاجه في منصتك.</p>
+        </article>
+        <article class="card step">
+          <span class="num">2</span>
+          <h3>نجهّز منصتك بهويتك</h3>
+          <p>الاسم والشعار والألوان والباقات — جاهزة للاستخدام في أيام.</p>
+        </article>
+        <article class="card step">
+          <span class="num">3</span>
+          <h3>انشر وابدأ الاستقبال</h3>
+          <p>ارفع دروسك واختباراتك، وطلابك يشتركوا ويتابعوا تقدمهم بنفسهم.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2>باقات تناسب حجمك… وتبدأ منين ما إنت</h2>
+      <p class="sub">
+        اختار السعة اللي تناسب عدد طلابك وفيديوهاتك، وكلّمنا على واتساب هنظبط لك
+        أنسب اختيار.
+      </p>
+      <div class="grid pricing-grid">
+        <article class="price-card">
+          <h3>Basic</h3>
+          <p class="price-sub">للمدرس اللي بيبدأ</p>
+          <div class="capacity">
+            <div><b>150</b><small>طالب</small></div>
+            <div><b>40 جيجا</b><small>فيديوهات</small></div>
+          </div>
+          <ul>
+            <li>منصة باسمك وشعارك وألوانك</li>
+            <li>باكيدجات ودروس + معاينة مجانية</li>
+            <li>اختبارات ونتائج وترتيب طلاب</li>
+            <li>لوحة تحكم وإدارة طلاب ومحافظ</li>
+            <li>دعم فني</li>
+          </ul>
+          <a
+            class="btn btn-ghost btn-block"
+            href="https://wa.me/201019669374?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A8%D9%8A"
+            target="_blank"
+            >اطلب Basic على واتساب</a
+          >
+        </article>
+        <article class="price-card featured">
+          <span class="ribbon">الأكثر اختياراً</span>
+          <h3>Pro</h3>
+          <p class="price-sub">للمدرس اللي بيكبر بسرعة</p>
+          <div class="capacity">
+            <div><b>500</b><small>طالب</small></div>
+            <div><b>100 جيجا</b><small>فيديوهات</small></div>
+          </div>
+          <ul>
+            <li>كل مميزات Basic</li>
+            <li>سعة طلاب وفيديو أكبر بكتير</li>
+            <li>اختبارات شاملة ومتابعة تقدم متقدمة</li>
+            <li>حساب خاص لولي الأمر لمتابعة ابنه</li>
+            <li>دعم فني بأولوية</li>
+          </ul>
+          <a
+            class="btn btn-gold btn-block"
+            href="https://wa.me/201019669374?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A8%D9%8A"
+            target="_blank"
+            ><i class="fa-brands fa-whatsapp"></i> اطلب Pro على واتساب</a
+          >
+        </article>
+        <article class="price-card">
+          <h3>حلول مخصصة</h3>
+          <p class="price-sub">للأكاديميات والسناتر</p>
+          <div class="capacity">
+            <div><b>حسب</b><small>الاتفاق</small></div>
+            <div><b>مخصص</b><small>فيديوهات</small></div>
+          </div>
+          <ul>
+            <li>سعة طلاب وفيديوهات على مقاسك</li>
+            <li>تخصيص كامل للهوية والميزات</li>
+            <li>مناسب لفرق مدرسين متعددين ومراكز</li>
+            <li>دعم ومتابعة مخصصة</li>
+          </ul>
+          <a
+            class="btn btn-ghost btn-block"
+            href="https://wa.me/201019669374?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A8%D9%8A"
+            target="_blank"
+            >تكلّم معنا عن حل مخصص</a
+          >
+        </article>
+      </div>
+      <p class="note">
+        ★ مش متأكد تحتاج أنهي باقة؟ راسلنا على واتساب بعدد طلابك وحجم فيديوهاتك
+        وهنقترح عليك الأنسب — من غير ما تدفع على سعة مش محتاجها.
+      </p>
+    </section>
+
+    <section id="faq" class="section alt">
+      <h2>أسئلة بتتكرر… وإجاباتها بصراحة</h2>
+      <div class="faq-list">
+        <details>
+          <summary>المنصة هتبقى باسمي وشعاري؟</summary>
+          <p>
+            أيوه. المنصة بتتجهز باسمك وشعارك وألوانك من أول يوم، وكل صفحة بتعكس
+            هويتك إنت.
+          </p>
+        </details>
+        <details>
+          <summary>إيه الفرق بين Basic وPro والحل المخصص؟</summary>
+          <p>
+            الفرق الأساسي في سعة الطلاب والفيديوهات: Basic ‏150 طالب و40 جيجا،
+            Pro ‏500 طالب و100 جيجا، والحل المخصص بيتصمم على حسب عدد طلابك وحجم
+            محتواك لو إنت أكاديمية أو سنتر.
+          </p>
+        </details>
+        <details>
+          <summary>الطلاب هيدفعوا إزاي؟</summary>
+          <p>
+            كل طالب له محفظة بتشحنها له، وبيشترك في الباكيدجات من رصيده — وبتشوف
+            كل معاملة في سجل الطالب. لو محتاج دفع إلكتروني مباشر، كلّمنا وهنشوف
+            الأنسب لك.
+          </p>
+        </details>
+        <details>
+          <summary>فيديوهاتي محمية؟ ومخزّنة فين؟</summary>
+          <p>
+            فيديوهاتك على استضافة سحابية احترافية، ومفيش لينكات مباشرة ليها.
+            التشغيل للطالب المشترك بس، ورابط التشغيل صالح لساعتين فماينفعش يتنسخ
+            ويتباع برا. الاستثناء: دروس المعاينة اللي بتختارها إنت. وبصراحة:
+            تصوير الشاشة مفيش نظام بيمنعه 100%، لكن التنزيل والمشاركة سهل قفلهم
+            — وده اللي بنعمله.
+          </p>
+        </details>
+        <details>
+          <summary>أقدر أجرب قبل ما أقرر؟</summary>
+          <p>
+            أيوه — جرّب 14 يوم كاملة: منصتك بهويتك، ارفع دروسك واختباراتك وخلي
+            طلابك يجرّبوا التجربة الكاملة. كلّمنا واتساب وهنفعّلها لك فوراً، ومن
+            غير أي التزام.
+          </p>
+        </details>
+        <details>
+          <summary>في دعم فني بعد التسليم؟</summary>
+          <p>
+            أيوه، معاك دعم فني لمتابعة المنصة وحل أي مشكلة، وباقة Pro والحلول
+            المخصصة ليهم أولوية في الدعم.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section final-cta">
+      <img src="Menasa_Tech.jpg" alt="Menasa Tech" class="cta-logo" />
+      <h2>جاهز تعمل منصتك باسمك؟</h2>
+      <p>
+        كلّمنا دلوقتي على واتساب: قلّنا مادتك وعدد طلابك، وهنوريك ديمو حي ونقترح
+        عليك الباقة الأنسب.
+      </p>
+      <a
+        class="btn btn-gold btn-lg"
+        href="https://wa.me/201019669374?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A8%D9%8A"
+        target="_blank"
+        ><i class="fa-brands fa-whatsapp"></i> ابدأ على واتساب دلوقتي</a
+      >
+    </section>
+
+    <footer>
+      <div class="foot-brand">
+        <img src="Menasa_Tech.jpg" alt="" />
+        <div>
+          <b>Menasa Tech</b><small>Your Platform, Your Identity.</small>
+        </div>
+      </div>
+      <p>
+        منصات تعليمية خاصة للمدرسين والأكاديميات — بيع نهائي أو باشتراك، وبتصميم
+        على مقاسك.
+      </p>
+      <!-- أزرار التواصل: واتساب وفيسبوك في صف واحد متناسق -->
+      <div class="socials">
+        <a
+          class="soc-btn fb"
+          href="https://www.facebook.com/people/Menasa-Tech/61596980121852/"
+          target="_blank"
+          rel="noopener"
+          aria-label="صفحة فيسبوك Menasa Tech"
+          ><i class="fa-brands fa-facebook-f"></i
+        ></a>
+        <a
+          class="soc-btn wa"
+          href="https://wa.me/201019669374"
+          target="_blank"
+          rel="noopener"
+          aria-label="واتساب Menasa Tech"
+          ><i class="fa-brands fa-whatsapp"></i
+        ></a>
+      </div>
+      <small class="copyright">© 2026 Menasa Tech — جميع الحقوق محفوظة</small>
+    </footer>
+    <script>
+      const d = document.getElementById("dn"),
+        o = d.textContent;
+      document.getElementById("tn").oninput = (e) =>
+        (d.textContent = e.target.value.trim()
+          ? "منصة " + e.target.value.trim()
+          : o);
+      document.querySelectorAll(".sw").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const s = document.documentElement.style;
+            s.setProperty("--acc", b.dataset.a);
+            s.setProperty("--acc2", b.dataset.b);
+            document
+              .querySelectorAll(".sw")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+          }),
+      );
+    </script>
+    <script>
+      const t = document.getElementById("th"),
+        r = document.documentElement;
+      const icon = () =>
+        (t.textContent = r.dataset.theme === "dark" ? "☀" : "☾");
+      icon();
+      t.onclick = () => {
+        r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+        icon();
+        try {
+          localStorage.setItem("theme", r.dataset.theme);
+        } catch (e) {}
+      };
+    </script>
+    <script>
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(
+          ".card,.work-card,.price-card:not(.featured),details,.final-cta",
+        )
+        .forEach((el) => {
+          el.classList.add("reveal");
+          io.observe(el);
+        });
+    </script>
+  </body>
+</html>

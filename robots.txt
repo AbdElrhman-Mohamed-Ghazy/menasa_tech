@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: استبدل menasa-tech.vercel.app بالدومين الحقيقي
+Sitemap: https://menasa-tech.vercel.app/sitemap.xml
