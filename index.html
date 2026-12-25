@@ -1605,5 +1605,38 @@
         };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
+    <!-- Referral tracking: ?ref=CODE يُحفظ (الأول فقط) ويُلصق في رسالة واتساب -->
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(location.search);
+          var ref = (params.get("ref") || "").trim();
+          if (ref && !localStorage.getItem("mt_ref")) {
+            localStorage.setItem("mt_ref", ref);
+          }
+        } catch (e) {}
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+          if (!a) return;
+          var stored = null;
+          try {
+            stored = localStorage.getItem("mt_ref");
+          } catch (err) {}
+          if (!stored) return;
+          try {
+            var url = new URL(a.getAttribute("href"), location.href);
+            var text = url.searchParams.get("text") || "";
+            var line = "كود الإحالة: " + stored;
+            if (text.indexOf(line) === -1) {
+              url.searchParams.set(
+                "text",
+                text ? text + "\n\n" + line : line,
+              );
+              a.setAttribute("href", url.toString());
+            }
+          } catch (err) {}
+        });
+      })();
+    </script>
   </body>
 </html>
